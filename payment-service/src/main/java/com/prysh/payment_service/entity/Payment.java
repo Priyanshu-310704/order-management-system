@@ -1,5 +1,7 @@
 package com.prysh.payment_service.entity;
 
+import com.prysh.payment_service.enums.PaymentMethod;
+import com.prysh.payment_service.enums.PaymentStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
