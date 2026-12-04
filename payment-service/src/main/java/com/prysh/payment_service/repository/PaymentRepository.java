@@ -5,6 +5,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
-public interface PaymentRepository extends JpaRepository<Long, Payment> {
+public interface PaymentRepository extends JpaRepository<Payment,Long> {
     List<Payment> getPaymentsByOrderId(Long orderId);
 }
