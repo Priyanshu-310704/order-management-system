@@ -1,6 +1,7 @@
 package com.prysh.order_service.service;
 
 import com.prysh.order_service.client.ProductClient;
+import com.prysh.order_service.client.ProductFeignClient;
 import com.prysh.order_service.dto.request.OrderItemRequest;
 import com.prysh.order_service.dto.request.OrderRequest;
 import com.prysh.order_service.dto.response.OrderItemResponse;
@@ -29,6 +30,8 @@ public class OrderService {
 
     private final OrderRepository orderRepository;
     private final ProductClient productClient;
+    private final ProductFeignClient productFeignClient;
+
     @Transactional
     public OrderResponse createOrder(OrderRequest request){
         Order order=new Order();
@@ -37,7 +40,7 @@ public class OrderService {
         order.setCreatedAt(LocalDateTime.now());
         BigDecimal totalAmount=BigDecimal.ZERO;
         for(OrderItemRequest itemRequest:request.items()){
-            ProductResponse product=productClient.getProductById(itemRequest.productId());
+            ProductResponse product=productFeignClient.getProductById(itemRequest.productId());
             OrderItem item=new OrderItem();
             item.setProductId(itemRequest.productId());
             item.setQuantity(itemRequest.quantity());
