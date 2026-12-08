@@ -1,9 +1,11 @@
 package com.prysh.order_service.service;
 
+import com.prysh.order_service.client.ProductClient;
 import com.prysh.order_service.dto.request.OrderItemRequest;
 import com.prysh.order_service.dto.request.OrderRequest;
 import com.prysh.order_service.dto.response.OrderItemResponse;
 import com.prysh.order_service.dto.response.OrderResponse;
+import com.prysh.order_service.dto.response.ProductResponse;
 import com.prysh.order_service.entity.Order;
 import com.prysh.order_service.entity.OrderItem;
 import com.prysh.order_service.enums.OrderStatus;
@@ -26,6 +28,7 @@ import java.util.UUID;
 public class OrderService {
 
     private final OrderRepository orderRepository;
+    private final ProductClient productClient;
     @Transactional
     public OrderResponse createOrder(OrderRequest request){
         Order order=new Order();
@@ -34,11 +37,12 @@ public class OrderService {
         order.setCreatedAt(LocalDateTime.now());
         BigDecimal totalAmount=BigDecimal.ZERO;
         for(OrderItemRequest itemRequest:request.items()){
+            ProductResponse product=productClient.getProductById(itemRequest.productId());
             OrderItem item=new OrderItem();
             item.setProductId(itemRequest.productId());
             item.setQuantity(itemRequest.quantity());
-            item.setUnitPrice(itemRequest.unitPrice());
-            BigDecimal lineTotal=itemRequest.unitPrice().multiply(BigDecimal.valueOf(itemRequest.quantity()));
+            item.setUnitPrice(product.price());
+            BigDecimal lineTotal=product.price().multiply(BigDecimal.valueOf(itemRequest.quantity()));
             item.setLineTotal(lineTotal);
             order.addItem(item);
             totalAmount=totalAmount.add(lineTotal);

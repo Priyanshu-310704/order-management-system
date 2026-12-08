@@ -13,14 +13,14 @@ public record OrderItemRequest(
         Long productId,
         @NotNull(message = "Quantity is required")
         @Positive(message = "Quantity must be greater than zero")
-        Integer quantity,
-        @NotNull(message = "Unit price is required")
-        @DecimalMin(value = "0.01",message = "unip price must be greater than 0")
-        @Digits(
-                integer = 10,
-                fraction = 2,
-                message = "unit price must have upto 10 integers and 2 decimal places"
-        )
-        BigDecimal unitPrice
+        Integer quantity
+//        @NotNull(message = "Unit price is required")
+//        @DecimalMin(value = "0.01",message = "unip price must be greater than 0")
+//        @Digits(
+//                integer = 10,
+//                fraction = 2,
+//                message = "unit price must have upto 10 integers and 2 decimal places"
+//        )
+//        BigDecimal unitPrice
 ) {
 }
